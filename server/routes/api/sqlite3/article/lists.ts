@@ -13,9 +13,9 @@ export default defineEventHandler(async (event) => {
 
     // Query for users
     // const { rows } = await db.sql<QueryResult>`SELECT * FROM users`
-    const data = await db.prepare(`SELECT * FROM article order by id desc LIMIT ${pageSize} OFFSET ${offset}`).all() as Article[]
+    const data = await db.prepare(`SELECT * FROM articles order by id desc LIMIT ${pageSize} OFFSET ${offset}`).all() as Article[]
 
-    const total = await db.prepare(`SELECT COUNT(*) as total FROM article`).get() as { total: number }
+    const total = await db.prepare(`SELECT COUNT(*) as total FROM articles`).get() as { total: number }
 
     const hasNext = total.total > offset + pageSize ? 1 : 0
     const hasprev = page > 1 ? 1 : 0

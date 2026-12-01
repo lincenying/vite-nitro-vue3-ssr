@@ -1,3 +1,30 @@
+## 2026-12-01 16:50:07
+
+### 改动内容
+
+- 补齐前端已调用但缺失的接口：`cases/recommend`、`cases/detail`、`faqs/recommend`、`faqs/detail`、`home/detail`、`sqlite3/article/recommend`
+
+### Commit Message
+
+```
+feat: 补齐 cases/faqs/home 等缺失的 recommend 与 detail 接口
+
+```
+
+## 2026-12-01 16:49:09
+
+### 改动内容
+
+- 补齐缺失的用户接口：`GET /api/user/profile`、`POST /api/user/logout`
+- 抽取 `server/utils/users.ts` 共用 mock 用户，并重构 `login.post.ts` 返回时去除 password
+
+### Commit Message
+
+```
+feat: 补齐用户 profile 与 logout 接口
+
+```
+
 ## 2026-12-01 16:43:30
 
 ### 改动内容

@@ -20,9 +20,9 @@ export default defineEventHandler(async (event) => {
     }
 
     // id title content author category views date
-    const result = await db.prepare('INSERT INTO article VALUES (null, ?, ?, ?, ?, ?, ?)').run(title, content, '央视网', category, 0, date) as InsertSucces
+    const result = await db.prepare('INSERT INTO articles VALUES (null, ?, ?, ?, ?, ?, ?)').run(title, content, '央视网', category, 0, date) as InsertSucces
 
-    const data = await db.prepare('select * from article where id = ?').get(result.lastInsertRowid) as Article
+    const data = await db.prepare('select * from articles where id = ?').get(result.lastInsertRowid) as Article
 
     return {
         code: 200,

@@ -16,9 +16,9 @@ export default defineEventHandler(async () => {
             "email" VARCHAR(50)
         )`,
     )
-    sqlArray.push(`DROP TABLE IF EXISTS article`)
+    sqlArray.push(`DROP TABLE IF EXISTS articles`)
     sqlArray.push(`
-        CREATE TABLE IF NOT EXISTS article (
+        CREATE TABLE IF NOT EXISTS articles (
             "id" INTEGER PRIMARY KEY AUTOINCREMENT,
             "title" VARCHAR(100),
             "content" TEXT,

@@ -17,7 +17,7 @@ export default defineEventHandler(async (event) => {
     // Query for users
     // const { rows } = await db.sql<QueryResult>`SELECT * FROM users WHERE id = ${id}`
 
-    const data = await db.prepare(`SELECT * FROM article WHERE id = ?`).get(id) as Article
+    const data = await db.prepare(`SELECT * FROM articles WHERE id = ?`).get(id) as Article
 
     return {
         code: 200,
