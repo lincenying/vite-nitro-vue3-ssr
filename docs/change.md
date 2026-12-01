@@ -1,3 +1,16 @@
+## 2026-12-01 16:37:32
+
+### 改动内容
+
+- 适配 `@analogjs/vite-plugin-nitro` v3 单参数 API：将原先 `nitro(analogOptions, nitroConfig)` 合并为 `nitro({ analog, ...nitroConfig })`，修复「应有 0-1 个参数，但获得 2 个」类型错误
+
+### Commit Message
+
+```
+fix: 适配 vite-plugin-nitro v3 单参数配置
+
+```
+
 ## 2026-07-09 11:45:47
 
 ### 改动内容

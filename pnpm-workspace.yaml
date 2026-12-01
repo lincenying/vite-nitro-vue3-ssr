@@ -34,67 +34,67 @@ trustPolicyExclude:
 
 catalogs:
   dev:
-    '@analogjs/vite-plugin-nitro': ^2.6.3
+    '@analogjs/vite-plugin-nitro': ^3.0.1
     '@element-plus/icons-vue': ^2.3.2
-    '@lincy/unocss-base-config': ^2.7.4
-    '@vitejs/plugin-vue': ^6.0.7
+    '@lincy/unocss-base-config': ^3.0.0
+    '@vitejs/plugin-vue': ^6.0.11
     '@vitejs/plugin-vue-jsx': ^5.1.6
-    '@vue-macros/define-props': ^3.1.2
-    '@vue-macros/define-props-refs': ^3.1.2
-    '@vue-macros/reactivity-transform': ^3.1.2
+    '@vue-macros/define-props': ^3.1.4
+    '@vue-macros/define-props-refs': ^3.1.4
+    '@vue-macros/reactivity-transform': ^3.1.4
     cross-env: ^10.1.0
     mockjs: ^1.1.0
-    sass-embedded: ^1.100.0
+    sass-embedded: ^1.108.2
     typescript: ~5.9.3
-    unocss: ^66.7.5
-    unplugin-auto-import: ^21.0.0
-    unplugin-icons: ^23.0.1
+    unocss: ^66.13.0
+    unplugin-auto-import: ^21.1.0
+    unplugin-icons: ^24.0.0
     unplugin-vue-components: ^32.1.0
-    vite: ^8.1.3
-    vite-plugin-inspect: ^12.0.0-beta.3
+    vite: ^8.4.0
+    vite-plugin-inspect: ^12.1.0
     vite-plugin-node-polyfills: ^0.28.0
     vite-plugin-progress: ^0.0.7
-    vue-macros: ^3.1.2
-    vue-tsc: ^3.3.6
+    vue-macros: ^3.1.4
+    vue-tsc: ^3.3.14
 
   types:
     '@types/markdown-it-link-attributes': ^3.0.5
     '@types/mockjs': ^1.0.10
-    '@types/node': ^26.1.0
+    '@types/node': ^26.6.11
     '@types/qs': ^6.15.1
 
   prod:
     '@lincy/async-validation': ^1.4.0
     '@lincy/utils': ^0.7.3
-    '@unhead/vue': ^3.1.7
-    '@unocss/reset': ^66.7.5
-    '@vueuse/core': ^14.3.0
-    '@vueuse/router': ^14.3.0
-    alova: ^3.5.1
-    better-sqlite3: ^12.11.1
+    '@unhead/vue': ^3.5.5
+    '@unocss/reset': ^66.13.0
+    '@vueuse/core': ^15.1.0
+    '@vueuse/router': ^15.1.0
+    alova: ^3.5.5
+    better-sqlite3: ^13.2.0
     default-passive-events: ^4.0.0
     destr: ^2.0.5
-    dompurify: ^3.4.11
-    element-plus: ^2.14.2
+    dompurify: ^3.5.0
+    element-plus: ^2.14.9
     h3: ^1.15.11
-    highlight.js: ^11.11.1
+    highlight.js: ^11.12.0
     markdown-it-link-attributes: ^4.0.1
-    md-editor-v3: ^6.5.3
+    md-editor-v3: ^7.1.2
     mitt: ^3.0.1
-    nitropack: ^2.13.4
+    nitropack: ^2.14.0
     ofetch: ^1.5.1
-    pinia: ^3.0.4
-    qs: ^6.15.3
+    pinia: ^4.1.0
+    qs: ^6.17.1
     store2: ^2.14.4
-    vue: ^3.5.39
-    vue-router: ^5.1.0
+    vue: ^3.5.46
+    vue-router: ^5.6.0
 
   lint:
-    '@lincy/eslint-config': ^7.2.0
-    '@lincy/stylelint-config': ^2.2.3
-    eslint: ^10.6.0
+    '@lincy/eslint-config': ^8.0.1
+    '@lincy/stylelint-config': ^2.3.0
+    eslint: ^10.16.0
     eslint-plugin-format: ^2.0.1
-    stylelint: ^17.14.0
+    stylelint: ^18.1.0
 
 allowBuilds:
   '@parcel/watcher': true

@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 import nitro from '@analogjs/vite-plugin-nitro'
 import vue from '@vitejs/plugin-vue'
 
-import { useSSR } from './src/config'
+import { useSSR } from './src/config/index.ts'
 
 export default (isSsrBuild?: boolean): PluginOption[] => {
     const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -18,14 +18,15 @@ export default (isSsrBuild?: boolean): PluginOption[] => {
         plugins.push(vue())
 
     plugins.push(nitro({
-        ssr: useSSR,
-        static: false,
-        apiPrefix: 'api',
-        prerender: {
-            routes: [],
+        analog: {
+            ssr: useSSR,
+            static: false,
+            apiPrefix: 'api',
+            prerender: {
+                routes: [],
+            },
+            entryServer: `${__dirname}/src/main.server.ts`,
         },
-        entryServer: `${__dirname}/src/main.server.ts`,
-    }, {
         alias: {
             '~': path.join(__dirname, './src'),
             '@': path.join(__dirname, './src'),
