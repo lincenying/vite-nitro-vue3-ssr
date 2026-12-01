@@ -47,7 +47,7 @@ export function routerBeforeResolve(router: Router) {
 
         let diffed = false
         const activated = to.matched.filter((c, i) => {
-            return diffed || (diffed = from.matched[i] !== c) || from.path !== to.path
+            return diffed || (diffed = from.matched[i] !== c) || to.fullPath !== from.fullPath
         })
 
         if (!activated.length && to.fullPath === from.fullPath) {

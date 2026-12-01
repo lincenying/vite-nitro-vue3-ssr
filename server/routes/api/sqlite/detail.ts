@@ -1,28 +1,32 @@
-import type { QueryResult, User } from '~server/types'
+import type { User } from '~server/types'
 import { defineEventHandler, getQuery } from 'h3'
 import { useDatabase } from 'nitropack/runtime'
 
 export default defineEventHandler(async (event) => {
-    const id = getQuery<{ id: number }>(event).id
+    const id = getQuery(event).id
 
-    if (!id) {
+    if ((typeof id !== 'string' && typeof id !== 'number') || id === '') {
         return {
             code: 400,
             message: 'Invalid user id',
+            data: null,
         }
     }
 
     const db = useDatabase()
+    const data = await db.prepare('SELECT * FROM users WHERE id = ?').get(id) as User | undefined
 
-    // Query for users
-    const { rows } = await db.sql<QueryResult<User[]>>`SELECT * FROM users WHERE id = ${id}`
-
-    const data = await db.prepare(`SELECT * FROM users WHERE id = ?`).get(id) as User
+    if (!data) {
+        return {
+            code: 404,
+            message: '用户不存在',
+            data: null,
+        }
+    }
 
     return {
         code: 200,
-        message: 'API is working!',
-        data: (rows && rows[0]) || {},
-        data2: data,
+        message: 'ok',
+        data,
     }
 })

@@ -1,3 +1,19 @@
+import type { LocationQueryValue } from 'vue-router'
+
+/**
+ * 将路由 query 规范为字符串或字符串数组
+ */
+export function normalizeQuery(value: LocationQueryValue | LocationQueryValue[] | undefined): string | string[] | undefined {
+    if (value == null || value === '') {
+        return undefined
+    }
+    if (Array.isArray(value)) {
+        const list = value.filter((item): item is string => !!item)
+        return list.length ? list : undefined
+    }
+    return value
+}
+
 /**
  * 将换行符替换为br
  * @param str 输入字符串

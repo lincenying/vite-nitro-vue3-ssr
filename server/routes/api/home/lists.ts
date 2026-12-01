@@ -1,27 +1,36 @@
-import type { ListPageType } from '~server/types'
 import { defineEventHandler, getQuery, setCookie } from 'h3'
 import Mock from 'mockjs'
 import { getRandomValue } from '~server/utils'
 import { imgUrl } from '~server/utils/img'
+import { buildPageMeta, HOME_CATEGORY_COUNT, parsePaging } from '~server/utils/page'
 
 export default defineEventHandler(async (event) => {
-    let { page, pageSize } = getQuery<ListPageType>(event)
-    page = page || 1
-    pageSize = pageSize || 12
+    const query = getQuery(event)
+    const { page, pageSize } = parsePaging(query)
+    const categoryRaw = Array.isArray(query.category) ? query.category[0] : query.category
+    const category = categoryRaw ? Number(categoryRaw) : undefined
+    const totalAll = 100
+
+    const matchedIds: number[] = []
+    for (let id = 1; id <= totalAll; id++) {
+        const itemCategory = ((id - 1) % HOME_CATEGORY_COUNT) + 1
+        if (!category || itemCategory === category) {
+            matchedIds.push(id)
+        }
+    }
+
+    const start = (page - 1) * pageSize
+    const pageIds = matchedIds.slice(start, start + pageSize)
     const template = {
-        list: Array.from({ length: pageSize }, (_, index) => ({
-            id: (page - 1) * pageSize + index + 1,
-            category: (page - 1) * pageSize + index + 1,
+        list: pageIds.map(id => ({
+            id,
+            category: ((id - 1) % HOME_CATEGORY_COUNT) + 1,
             imgUrl: getRandomValue(imgUrl),
             title: '@ctitle(7, 20)',
             date: '@date("yyyy-MM-dd")',
             tag: Array.from({ length: 3 }).fill('@cword(3, 5)'),
         })),
-        hasPrev: page > 1 ? 1 : 0,
-        hasNext: 1,
-        total: 100,
-        pageSize: Number(pageSize),
-        currPage: Number(page),
+        ...buildPageMeta(matchedIds.length, page, pageSize),
     }
     const data = Mock.mock(template)
     setCookie(event, 'productlist', `${Date.now()}`, { maxAge: 60 * 60 * 24 * 7 })

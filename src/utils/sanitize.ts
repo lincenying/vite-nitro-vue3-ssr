@@ -8,8 +8,12 @@ export function sanitizeHtml(html: string): string {
         return ''
     }
     if (typeof window === 'undefined') {
-        // eslint-disable-next-line regexp/no-super-linear-backtracking
-        return html.replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, '')
+        return html
+            // eslint-disable-next-line regexp/no-super-linear-backtracking
+            .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, '')
+            .replace(/\son\w+\s*=\s*(['"]).*?\1/gi, '')
+            .replace(/\son\w+\s*=\s*[^\s>]+/gi, '')
+            .replace(/javascript:/gi, '')
     }
     return DOMPurify.sanitize(html)
 }

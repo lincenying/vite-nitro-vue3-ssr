@@ -1,18 +1,18 @@
 import { defineEventHandler, readBody, setCookie } from 'h3'
-import { getMockUsers } from '~server/utils/users'
+import { AUTH_COOKIE_NAME, authCookieOptions } from '~server/utils/auth-cookie'
+import { getMockUsers, toPublicUser } from '~server/utils/users'
 
 export default defineEventHandler(async (event) => {
     const body = await readBody<{ name?: string, password?: string }>(event)
     const user = getMockUsers().find((item) => {
-        return body.name === item.name && body.password === item.password
+        return body?.name === item.name && body?.password === item.password
     })
 
     if (user) {
-        setCookie(event, 'token', user.token, { maxAge: 60 * 60 * 24 * 7 })
-        const { password: _password, ...safeUser } = user
+        setCookie(event, AUTH_COOKIE_NAME, user.token, authCookieOptions)
         return {
             code: 200,
-            data: safeUser,
+            data: toPublicUser(user),
             message: 'success',
         }
     }

@@ -34,9 +34,8 @@ export const useApi: (cookies?: Record<string, string | number | boolean>, H3Eve
         },
         /** 生成request的唯一的标识 */
         generateRequestKey(config: ServiceType) {
-            // 通过url，method，data生成唯一key
             const { url, method, data } = config
-            return [url, method, qs.stringify(data), Date.now()].join('&')
+            return [url, method, qs.stringify(data)].join('&')
         },
 
         /** 取消请求 */
@@ -70,63 +69,74 @@ export const useApi: (cookies?: Record<string, string | number | boolean>, H3Eve
             let signal: AbortSignal | undefined
             if (needSignal) {
                 this.abortKey = this.generateRequestKey({ url, method, data })
+                const previous = pendingRequest.get(this.abortKey)
+                previous?.abort('取消重复请求')
                 const controller = new AbortController()
                 signal = controller.signal
-
                 pendingRequest.set(this.abortKey, controller)
             }
 
             const isDevSSR = isSSR && import.meta.env.VITE_APP_ENV === 'development'
-            const response = await apiFetch(url, {
-                method,
-                query: method === 'get' ? data : undefined,
-                body: method === 'get' ? undefined : data,
-                timeout: 10000, // Timeout after 10 seconds
-                // 开发环境 SSR 可能在 Nitro 环境尚未就绪时请求 API，对 503 自动重试
-                retry: isDevSSR ? 5 : 0,
-                retryDelay: 200,
-                retryStatusCodes: [503],
-                signal,
-                ...options,
-                headers: {
-                    ...options?.headers,
-                    ...isFormData(data) ? { } : { 'Content-Type': 'application/json' },
-                },
-                onRequestError({ error }) {
-                    if (!isSSR) {
-                        ElMessage.closeAll()
-                        error && ElMessage.error('Sorry, The Data Request Failed')
-                    }
-                    if (import.meta.env.VITE_APP_ENV === 'development') {
-                        console.debug('[fetch request error]', error)
-                    }
-                },
-                onResponse({ response }) {
-                    const setCookies = response.headers.getSetCookie()
-                    if (H3Event && setCookies && setCookies.length > 0) {
-                        for (const cookie of setCookies) {
-                            appendResponseHeader(H3Event, 'set-cookie', normalizeCookiePath(cookie))
+            const requestKey = this.abortKey
+            try {
+                const response = await apiFetch(url, {
+                    method,
+                    query: method === 'get' ? data : undefined,
+                    body: method === 'get' ? undefined : data,
+                    timeout: 10000, // Timeout after 10 seconds
+                    // 开发环境 SSR 可能在 Nitro 环境尚未就绪时请求 API，对 503 自动重试
+                    retry: isDevSSR ? 5 : 0,
+                    retryDelay: 200,
+                    retryStatusCodes: [503],
+                    signal,
+                    ...options,
+                    headers: {
+                        ...options?.headers,
+                        ...isFormData(data) ? { } : { 'Content-Type': 'application/json' },
+                    },
+                    onRequestError({ error }) {
+                        const aborted = error.name === 'AbortError'
+                        if (!isSSR && !aborted) {
+                            ElMessage.closeAll()
+                            error && ElMessage.error('Sorry, The Data Request Failed')
                         }
-                    }
-                    if (response._data?.code !== 200) {
-                        if (!isSSR)
-                            ElMessage.error(response._data?.message || '请求失败')
-                        response._data = {
-                            code: response._data?.code ?? 500,
-                            message: response._data?.message ?? '请求失败',
-                            data: null,
+                        if (import.meta.env.VITE_APP_ENV === 'development') {
+                            console.debug('[fetch request error]', error)
+                        }
+                    },
+                    onResponse({ response }) {
+                        const setCookies = response.headers.getSetCookie()
+                        if (H3Event && setCookies && setCookies.length > 0) {
+                            for (const cookie of setCookies) {
+                                appendResponseHeader(H3Event, 'set-cookie', normalizeCookiePath(cookie))
+                            }
+                        }
+                        if (response._data?.code !== 200) {
+                            // 401 由路由守卫和登录页处理，避免未登录时每次跳转都弹出错误
+                            if (!isSSR && response._data?.code !== 401)
+                                ElMessage.error(response._data?.message || '请求失败')
+                            response._data = {
+                                code: response._data?.code ?? 500,
+                                message: response._data?.message ?? '请求失败',
+                                data: null,
+                            }
+                            return response._data
                         }
                         return response._data
-                    }
-                    return response._data
-                },
-                onResponseError({ response }) {
-                    if (import.meta.env.VITE_APP_ENV === 'development') {
-                        console.debug('[fetch response error]', response.status)
-                    }
-                },
-            })
-            return response
+                    },
+                    onResponseError({ response }) {
+                        if (import.meta.env.VITE_APP_ENV === 'development') {
+                            console.debug('[fetch response error]', response.status)
+                        }
+                    },
+                })
+                return response
+            }
+            finally {
+                if (needSignal && pendingRequest.get(requestKey)?.signal === signal) {
+                    pendingRequest.delete(requestKey)
+                }
+            }
         },
     }
 }

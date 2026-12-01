@@ -12,10 +12,11 @@ export default defineEventHandler(async (event) => {
 
     const date = UTC2Date('', 'yyyy-mm-dd hh:ii:ss')
 
-    if (!title || !content || !category) {
+    if (!id || !title || !content || !category) {
         return {
             code: 400,
             message: 'Invalid request',
+            data: null,
         }
     }
 

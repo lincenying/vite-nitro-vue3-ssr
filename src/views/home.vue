@@ -64,7 +64,7 @@
                                 </li>
                             </ul>
                             <div v-if="productLists.total > pageSize" class="page" flex="~ justify-center" mb-24px>
-                                <el-pagination background layout="prev, pager, next" :total="productLists.total" :current-page="page" :page-size="pageSize" @current-change="currentChange" />
+                                <el-pagination background layout="prev, pager, next" :total="productLists.total" :current-page="page" :page-size="pageSize" @current-change="handlePageChange" />
                             </div>
                         </template>
                     </el-skeleton>
@@ -78,15 +78,14 @@
 import type { ElAffixType } from '~/types/global.types'
 import topBannerImg from '@/assets/images/home/page-banner.jpg'
 import { appName } from '~/constants'
-import { scrollToElement } from '~/utils'
+import { normalizeQuery, scrollToElement } from '~/utils'
 
 defineOptions({
     name: 'RouterHome',
     asyncData(ctx) {
         const { store, route, api } = ctx!
-        const {
-            params: { category, tag },
-        } = route
+        const category = normalizeQuery(route.query.category)
+        const tag = normalizeQuery(route.query.tag)
 
         const globalStore = useGlobalStore(store)
         const productStore = useProductStore(store)
@@ -118,18 +117,21 @@ const payload = computed(() => {
         category,
         tag,
         page,
+        pageSize,
     }
 })
 
 watch(() => [category, tag], () => {
     page = 1
-    productStore.getIndex(payload.value)
     scrollToElement(navigation, -80)
 })
 
 const loading = ref<boolean>(false)
 
-async function currentChange(newPage: number) {
+/**
+ * 切换分页并重新拉取列表
+ */
+async function handlePageChange(newPage: number) {
     loading.value = true
     page = newPage
     await productStore.getIndex(payload.value)

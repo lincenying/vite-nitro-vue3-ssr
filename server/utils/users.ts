@@ -41,7 +41,15 @@ export function getMockUsers(): UserListType[] {
 }
 
 /**
- * 根据 token 查找用户，并去掉 password 字段
+ * 去掉 password 与 token，避免写入响应或本地存储
+ */
+export function toPublicUser(user: UserListType) {
+    const { password: _password, token: _token, ...safeUser } = user
+    return safeUser
+}
+
+/**
+ * 根据 token 查找用户，并去掉敏感字段
  */
 export function findUserByToken(token?: string | null) {
     if (!token)
@@ -49,6 +57,5 @@ export function findUserByToken(token?: string | null) {
     const user = getMockUsers().find(item => item.token === token)
     if (!user)
         return null
-    const { password: _password, ...safeUser } = user
-    return safeUser
+    return toPublicUser(user)
 }
