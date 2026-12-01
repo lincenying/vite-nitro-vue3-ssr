@@ -56,14 +56,13 @@ defineOptions({
         const globalStore = useGlobalStore(store)
         const casesStore = useCasesStore(store)
         const productStore = useProductStore(store)
-        const newsStore = useNewsStore(store)
         const commentStore = useCommentStore(store)
 
         return Promise.all([
             casesStore.getDetail(id as string, api),
             casesStore.getRelatedRecom(api),
+            casesStore.getRecommend(api),
             productStore.getRecommend(api),
-            newsStore.getRecommend(api),
             commentStore.getComment({ type: 'cases', id: id as string, page: 1 }, api),
             globalStore.setMenuActive('cases'),
         ])
