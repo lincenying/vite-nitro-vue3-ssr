@@ -1,6 +1,7 @@
 import { breakpoints, webConfig } from '@lincy/unocss-base-config'
 
-const baseConfig = webConfig('wind3', { preflight: false })
+// on-demand 会按用到的工具注入 --un-translate-* 等初始值。关掉后 transform 因变量未定义整段失效
+const baseConfig = webConfig('wind3', { preflight: 'on-demand' })
 
 export default {
     ...baseConfig,

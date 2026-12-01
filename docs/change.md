@@ -1,3 +1,16 @@
+## 2026-12-01 17:44:30
+
+### 改动内容
+
+- UnoCSS preflight 改为 `on-demand`，为 translate / scale / rotate 补上 CSS 变量默认值，避免 `transform` 因未定义变量失效
+
+### Commit Message
+
+```
+fix: 补齐 UnoCSS transform 变量默认值
+
+```
+
 ## 2026-12-01 17:25:37
 
 ### 改动内容
