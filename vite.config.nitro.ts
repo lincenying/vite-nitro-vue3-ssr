@@ -21,6 +21,8 @@ export default (isSsrBuild?: boolean): PluginOption[] => {
         analog: {
             ssr: useSSR,
             static: false,
+            // 服务端目录在项目根下的 server/，而非默认 src/server
+            sourceRoot: '.',
             apiPrefix: 'api',
             prerender: {
                 routes: [],
@@ -35,6 +37,8 @@ export default (isSsrBuild?: boolean): PluginOption[] => {
         },
         // 服务器端渲染的入口文件
         srcDir: 'server',
+        // 仅扫描 srcDir，避免插件默认 scanDirs 指向 src/server
+        scanDirs: [],
         serveStatic: true,
         output: {
             dir: '.output',

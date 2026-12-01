@@ -1,3 +1,17 @@
+## 2026-12-01 16:43:30
+
+### 改动内容
+
+- 修复 Analog v3 下 `/api/*` 404：`analog.sourceRoot` 设为 `.`，并清空错误的默认 `scanDirs`，确保扫描项目根目录 `server/`
+- 按 v3 约定将 API 从 `server/routes/*` 迁移到 `server/routes/api/*`（v3 已移除旧版 `/api` 代理中间件）
+
+### Commit Message
+
+```
+fix: 适配 Analog v3 的 API 路由扫描与目录约定
+
+```
+
 ## 2026-12-01 16:37:32
 
 ### 改动内容
